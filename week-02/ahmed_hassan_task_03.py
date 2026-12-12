@@ -3,7 +3,7 @@
 #  TASK 03: Loops (Session 03)
 # ============================================================
 #
-#  Name            :  Ahmed Hassan
+#  Name            : Ahmed Hassan
 #  GitHub username : Ahmed-Hassan-811
 #  Date            : 12-Dec-2026
 #
