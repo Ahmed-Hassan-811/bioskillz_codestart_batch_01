@@ -3,9 +3,9 @@
 #  TASK 04: Lists & Tuples (Session 04)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            : 12-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 04 examples and the Week 2 Reference
@@ -42,8 +42,12 @@
 #     print(nums)
 #     My prediction:
 #
+      # [3, 1, 2, 5]
+#
 # 2)  print([10, 20, 30, 40][1:3])
 #     My prediction:
+#
+      # [20, 30]
 #
 # 3)  a = [1, 2]
 #     b = a
@@ -51,16 +55,24 @@
 #     print(a)
 #     My prediction:
 #
+      #[1, 2, 3]
+#
 # 4)  x = [5, 2, 8]
 #     print(x.sort())
 #     My prediction:
+#
+      # None
 #
 # 5)  t = (5,)
 #     print(type(t))
 #     My prediction:
 #
+      # <class 'tuple'>
+#
 # 6)  print(len([[1, 2], [3, 4]]))
 #     My prediction:
+
+      # 2
 
 
 # ------------------------------------------------------------
@@ -83,7 +95,17 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+marks = [72, 95, 64]
+marks.append(88)            # Bug 1: .append() takes only one argument; called separately for 88 and 50
+marks.append(50)
+print("Last:", marks[-1])  # Bug 2: marks[5] is out of range (only 5 items); use -1 for last item
 
+marks.sort()                      # Bug 3: .sort() sorts in-place and returns None; assign marks.sort() instead of best = marks.sort()
+print("Sorted:", marks)
+
+point = [3, 4]                    # Bug 4: Tuples are immutable; converted point to a list so item assignment works
+point[0] = 5
+print("Updated point:", point)
 
 # ------------------------------------------------------------
 # Exercise 3: To-do list manager
@@ -104,7 +126,28 @@
 #
 # Write your code below:
 
+tasks = []
 
+while True:
+    print("1) Add  2) Remove  3) Show  4) Quit")
+    choice = input("Choose: ").strip()
+
+    if choice == "1":
+        task = input("Task: ")
+        tasks.append(task)
+    elif choice == "2":
+        task = input("Task to remove: ")
+        if task in tasks:
+            tasks.remove(task)
+        else:
+            print("Task not found.")
+    elif choice == "3":
+        for idx, task in enumerate(tasks, start=1):
+            print(f"{idx}. {task}")
+    elif choice == "4":
+        break
+    else:
+        print("Invalid choice.")
 
 # ############################################################
 #  PART B: TASKS
@@ -131,7 +174,17 @@
 #
 # Write your code below:
 
+raw_nums = input("Enter 5 numbers: ").split()
+numbers = []
+for item in raw_nums:
+    numbers.append(int(item))
 
+sorted_nums = sorted(numbers)
+print("Sorted :", sorted_nums)
+print("Sum    :", sum(numbers))
+print("Average:", sum(numbers) / len(numbers))
+print("Largest:", max(numbers))
+print("Smallest:", min(numbers))
 
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -142,27 +195,37 @@
 # 1)  print([1, 2, 3] * 2)
 #     My prediction:
 #
+      # [1, 2, 3, 1, 2, 3]
+#
 # 2)  x = [4, 7, 1]
 #     x.insert(1, 9)
 #     print(x)
 #     My prediction:
+#
+      # [4, 9, 7, 1]
 #
 # 3)  y = [1, 2, 2, 3]
 #     y.remove(2)
 #     print(y)
 #     My prediction:
 #
+      # [1, 2, 3]
+#
 # 4)  print(sorted([3, 1, 2], reverse=True))
 #     My prediction:
+#
+      # [3, 2, 1]
 #
 # 5)  a, b, c = (1, 2, 3)
 #     print(b)
 #     My prediction:
 #
+      # 2
+#
 # 6)  print(" ".join(["Code", "Start"]))
 #     My prediction:
 
-
+      # Code Start
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
@@ -183,7 +246,14 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+names = ["ali", "sara", "omar"]
+names.append("zara")          # Bug 1: Lists use .append(), not .add()
 
+for i in range(len(names)):  # Bug 2: range(len(names) + 1) caused IndexError; use range(len(names))
+    print(names[i].title())
+
+names.remove("sara")         # Bug 3: List contains lowercase "sara", not "Sara"
+print("Total:", len(names))  # Bug 4: Missing closing parenthesis ')' on print()
 
 # ------------------------------------------------------------
 # Task 4: Remove duplicates (without sets)
@@ -200,7 +270,14 @@
 #
 # Write your code below:
 
+numbers = [3, 7, 3, 9, 7, 1, 3]
+unique_numbers = []
 
+for n in numbers:
+    if n not in unique_numbers:
+        unique_numbers.append(n)
+
+print(unique_numbers)
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -224,3 +301,11 @@
 #     Describe it in a comment first.
 #
 # Write your code below:
+
+seq = input("Enter a DNA sequence: ").upper().strip()
+codons = []
+
+for i in range(0, len(seq) - 2, 3):
+    codons.append(seq[i:i + 3])
+
+print(f"{codons} -> {len(codons)} codons")
