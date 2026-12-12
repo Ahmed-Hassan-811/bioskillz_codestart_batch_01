@@ -3,9 +3,9 @@
 #  TASK 03: Loops (Session 03)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            :  Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            : 12-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 03 examples and the Week 2 Reference
@@ -41,30 +41,43 @@
 #         print("Hi", i)
 #     My prediction:
 #
+    # Hi 0
+    # Hi 1
+    # Hi 2
+#
 # 2)  x = 0
 #     for i in range(1, 4):
 #         x += i * 2
 #     print(x)
 #     My prediction:
 #
+    # 12
+#
 # 3)  for i in range(3, 0, -1):
 #         print(i, end="")
 #     My prediction:
+#
+    # 321
 #
 # 4)  for ch in "code":
 #         if ch == "d": break
 #         print(ch, end="")
 #     My prediction:
 #
+    # co
+#
 # 5)  for i in range(6):
 #         if i % 3 == 0: continue
 #         print(i, end=" ")
 #     My prediction:
 #
+    # 1 2 4 5
+#
 # 6)  for i in range(2, 10, 3):
 #         print(i, end=" ")
 #     My prediction:
-
+#
+    # 2 5 8
 
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
@@ -85,7 +98,15 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+count = 1
+while count <= 5:     # Bug 1: Missing colon ':' at end of while statement
+    print(count)
+    count += 1            # Bug 2: Missing increment of count, causing an infinite loop
 
+total = 0                    # Bug 3: total was reset to 0 inside the loop on every iteration
+for i in range(1, 6):   # Bug 4: range(1, 5) stopped at 4 instead of including 5
+    total += i
+print("Sum of 1 to 5:", total)
 
 # ------------------------------------------------------------
 # Exercise 3: Number guessing game
@@ -109,7 +130,21 @@
 #
 # Write your code below:
 
+import random
 
+secret = random.randint(1, 10)
+tries = 0
+
+while True:
+    guess = int(input("Guess (1-10): "))
+    tries += 1
+    if guess > secret:
+        print("Too high")
+    elif guess < secret:
+        print("Too low")
+    else:
+        print(f"Correct! You took {tries} tries")
+        break
 
 # ############################################################
 #  PART B: TASKS
@@ -129,7 +164,9 @@
 #
 # Write your code below:
 
-
+num = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(f"{num} x {i} = {num * i}")
 
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -141,11 +178,15 @@
 #         print(i * i, end=" ")
 #     My prediction:
 #
+      # 1 4 9
+#
 # 2)  total = 0
 #     for i in range(0, 10, 3):
 #         total += i
 #     print(total)
 #     My prediction:
+#
+      # 18
 #
 # 3)  n = 3
 #     while n > 0:
@@ -153,11 +194,17 @@
 #         n -= 1
 #     My prediction:
 #
+      # 3
+      # 2
+      # 1
+#
 # 4)  for ch in "loop":
 #         if ch == "o":
 #             continue
 #         print(ch, end="")
 #     My prediction:
+#
+      # lp
 #
 # 5)  count = 0
 #     for i in range(5):
@@ -166,11 +213,13 @@
 #     print(count)
 #     My prediction:
 #
+      # 10
+#
 # 6)  for i in range(5, 0, -2):
 #         print(i, end=" ")
 #     My prediction:
 
-
+      # 5 3 1 
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
@@ -193,7 +242,16 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+total = 0
+for i in range(1, 11):  # Bug 1: Missing ':' and range(1, 10) excluded 10
+    if i % 2 == 0:      # Bug 2: Used '=' (assignment) instead of '==' (comparison)
+        total += i
+print("Sum of even numbers 1-10:", total)
 
+count = 10
+while count > 0:
+    print(count)
+    count -= 1          # Bug 3 & 4: Missing decrement and wrong direction (needed count -= 1 to count down from 10 to 1)
 
 # ------------------------------------------------------------
 # Task 4: Character counter
@@ -213,7 +271,22 @@
 #
 # Write your code below:
 
+sentence = input("Sentence: ")
+vowels = 0
+digits = 0
+spaces = 0
 
+for ch in sentence.lower():
+    if ch in "aeiou":
+        vowels += 1
+    elif ch.isdigit():
+        digits += 1
+    elif ch == " ":
+        spaces += 1
+
+print("Vowels:", vowels)
+print("Digits:", digits)
+print("Spaces:", spaces)
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -237,3 +310,13 @@
 #     in a comment first.
 #
 # Write your code below:
+
+dna = input("Enter a DNA sequence: ").upper()
+gc_count = 0
+
+for base in dna:
+    if base == "G" or base == "C":
+        gc_count += 1
+
+gc_percentage = (gc_count / len(dna)) * 100 if len(dna) > 0 else 0
+print(f"GC content: {gc_percentage:.1f}%")
