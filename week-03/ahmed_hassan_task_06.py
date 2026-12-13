@@ -3,9 +3,9 @@
 #  TASK 06: Functions & Libraries (Session 06)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            : 13-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 06 examples and the Week 3 Reference
@@ -48,28 +48,41 @@
 #     print(f(4))
 #     My prediction:
 #
+      # 8
+#
 # 2)  def g():
 #         print("Hi")
 #     r = g()
 #     print(r)
 #     My prediction:
 #
+      # Hi
+      # None
+#
 # 3)  def h(a, b=10):
 #         return a + b
 #     print(h(5))
 #     My prediction:
 #
+      # 15
+#
 # 4)  print(round(7.456, 1))
 #     My prediction:
+#
+      # 7.5
 #
 # 5)  import math
 #     print(math.sqrt(49))
 #     My prediction:
 #
+      # 7.0
+#
 # 6)  for i, c in enumerate("ab"):
 #         print(i, c)
 #     My prediction:
-
+#
+      # 0 a
+      # 1 b
 
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
@@ -93,7 +106,16 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+def average(nums):                            # Bug 1: Missing colon ':' after function definition
+    total = sum(nums)
+    avg = total / len(nums)
+    return avg                                # Bug 2: Function didn't return avg, so it returned None
 
+result = average([72, 95])                    # Bug 3: average() takes one list argument, not two separate numbers
+print(f"Average: {result}")
+
+import math                                   # Bug 4: Module is named 'math', not 'maths'
+print(math.sqrt(16))
 
 # ------------------------------------------------------------
 # Exercise 3: BMI calculator
@@ -116,7 +138,23 @@
 #
 # Write your code below:
 
+def calc_bmi(weight, height):
+    return weight / (height ** 2)
 
+def bmi_category(bmi):
+    if bmi < 18.5:
+        return "Underweight"
+    elif bmi < 25:
+        return "Normal"
+    elif bmi < 30:
+        return "Overweight"
+    else:
+        return "Obese"
+
+w = float(input("Weight (kg): "))
+h = float(input("Height (m): "))
+bmi = calc_bmi(w, h)
+print(f"BMI: {bmi:.2f} ({bmi_category(bmi)})")
 
 # ############################################################
 #  PART B: TASKS
@@ -139,7 +177,23 @@
 #
 # Write your code below:
 
+import math
 
+def circle_area(r):
+    """Return the area of a circle given its radius."""
+    return math.pi * (r ** 2)
+
+def is_even(n):
+    """Return True if n is even, otherwise False."""
+    return n % 2 == 0
+
+def c_to_f(c):
+    """Convert Celsius temperature to Fahrenheit."""
+    return (c * 9 / 5) + 32
+
+print(round(circle_area(3), 2))
+print(is_even(7))
+print(c_to_f(37))
 
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -152,28 +206,40 @@
 #     print(greet("Sara", "Salam"))
 #     My prediction:
 #
+      # Salam, Sara!
+#
 # 2)  def add(a, b):
 #         print(a + b)
 #     x = add(2, 3)
 #     print(x)
 #     My prediction:
 #
+      # 5
+      # None
+#
 # 3)  def min_max(nums):
 #         return min(nums), max(nums)
 #     print(min_max([4, 9, 1]))
 #     My prediction:
 #
+      # (1, 9)
+#
 # 4)  print(divmod(17, 5))
 #     My prediction:
+#
+      # (3, 2)
 #
 # 5)  print(sorted(["kiwi", "fig", "mango"], key=len))
 #     My prediction:
 #
+      # ['fig', 'kiwi', 'mango']
+
+#
 # 6)  from math import ceil
 #     print(ceil(4.1))
 #     My prediction:
-
-
+#
+      # 5
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
@@ -198,7 +264,17 @@
 # each fix explaining the bug.
 # Hint: write() only accepts strings.
 
+def get_total(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total                                    # Bug 1: 'return total' must be indented inside the function
 
+result = get_total([10, 20, 30])
+print(result)                                       # Bug 2: 'total' is local to the function; print 'result' instead
+
+with open("total.txt", "w") as f:                   # Bug 3: Opened in read mode "r" instead of write mode "w"
+    f.write(str(result))                            # Bug 4: write() requires a string, so convert result with str()
 
 # ------------------------------------------------------------
 # Task 4: Grade report from a CSV file
@@ -230,7 +306,43 @@
 #
 # Write your code below:
 
+import csv
+import pandas as pd
 
+def get_grade(marks):
+    if marks >= 90:
+        return "A"
+    elif marks >= 80:
+        return "B"
+    elif marks >= 70:
+        return "C"
+    elif marks >= 50:
+        return "D"
+    else:
+        return "F"
+
+lines = []
+all_marks = []
+
+with open("marks.csv", "r") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        name = row["name"]
+        m = int(row["marks"])
+        all_marks.append(m)
+        line = f"{name}: {m} - {get_grade(m)}"
+        lines.append(line)
+        print(line)
+
+with open("report.txt", "w") as out:
+    out.write("\n".join(lines))
+
+class_avg = sum(all_marks) / len(all_marks)
+print(f"Class average: {class_avg:.2f}")
+
+# Bonus check with pandas
+df_marks = pd.read_csv("marks.csv")
+print("Pandas check mean:", df_marks["marks"].mean())
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -255,3 +367,10 @@
 #     values.
 #
 # Write your code below:
+
+def dilution_volume(c1, c2, v2):
+    """Return the stock volume V1 needed using the dilution formula C1 * V1 = C2 * V2."""
+    return (c2 * v2) / c1
+
+print(dilution_volume(10, 2, 50))
+print(dilution_volume(5, 0.5, 100))
