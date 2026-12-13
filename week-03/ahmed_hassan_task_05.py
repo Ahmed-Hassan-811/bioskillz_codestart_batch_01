@@ -3,9 +3,9 @@
 #  TASK 05: Dictionaries & Sets (Session 05)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            : 13-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 05 examples and the Week 3 Reference
@@ -41,24 +41,35 @@
 #     print(d["b"])
 #     My prediction:
 #
+     # 2
+#
 # 2)  d = {"a": 1}
 #     print(d.get("z", 0))
 #     My prediction:
+#
+      # 0
 #
 # 3)  d = {"x": 5}
 #     d["x"] = 9
 #     print(d)
 #     My prediction:
 #
+      # {'X': 9}
+#
 # 4)  print(len({"a": 1, "a": 2}))
 #     My prediction:
+#
+      # 1
 #
 # 5)  print(len({1, 2, 2, 3}))
 #     My prediction:
 #
+      # 3
+#
 # 6)  print(sorted({1, 2} | {2, 3}))
 #     My prediction:
-
+#
+      # [1, 2, 3]
 
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
@@ -80,7 +91,15 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+marks = {"Ali": 72, "Sara": 95}
+print(marks["Ali"])                           # Bug 1: Dictionary keys are case-sensitive ("Ali", not "ali")
+marks["Omar"] = 64                            # Bug 2: Dictionaries use key assignment dict[key] = value, not .append()
 
+for name, m in marks.items():                 # Bug 3: Must use .items() to unpack both key and value
+    print(name, m)
+
+seen = set()                                 # Bug 4: {} creates an empty dict; use set() for an empty set
+seen.add(5)
 
 # ------------------------------------------------------------
 # Exercise 3: Word frequency counter
@@ -104,7 +123,22 @@
 #
 # Write your code below:
 
+sentence = input("Sentence: ").lower()
+words = sentence.split()
+counts = {}
 
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+for word, count in counts.items():
+    print(f"{word}: {count}")
+
+unique_words = set(words)
+print("Unique words:", len(unique_words))
+
+# Bonus: most common word
+most_common = max(counts, key=counts.get)
+print("Most common word:", most_common)
 
 # ############################################################
 #  PART B: TASKS
@@ -126,7 +160,18 @@
 #
 # Write your code below:
 
+students = {"Ali": 72, "Sara": 95, "Omar": 64, "Hina": 88, "Zain": 75}
+students["Ayesha"] = 82                 # Add 6th student
+students["Ali"] = 78                    # Update marks
+del students["Zain"]                    # Delete one student
 
+for name, mark in students.items():
+    print(f"{name}: {mark}")
+
+topper = max(students, key=students.get)
+avg = sum(students.values()) / len(students)
+print(f"Topper: {topper} ({students[topper]})")
+print(f"Average: {avg:.1f}")
 
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -138,27 +183,37 @@
 #     print(list(d.keys()))
 #     My prediction:
 #
+      # ['a', 'b']
+#
 # 2)  d = {"a": 1}
 #     d["b"] = d.get("b", 0) + 1
 #     print(d)
 #     My prediction:
 #
+      # {'a': 1, 'b': 1}
+#
 # 3)  print("a" in {"a": 1, "b": 2}, 1 in {"a": 1, "b": 2})
 #     My prediction:
+#
+      # True False
 #
 # 4)  s = {3, 1, 3, 2}
 #     s.add(1)
 #     print(len(s))
 #     My prediction:
 #
+      # 3
+#
 # 5)  print(sorted({1, 2, 3} & {2, 3, 4}))
 #     My prediction:
+#
+      # [2, 3]
 #
 # 6)  student = {"name": "Ali", "marks": [72, 80]}
 #     print(student["marks"][1])
 #     My prediction:
-
-
+#
+      # 80
 
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
@@ -182,7 +237,17 @@
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+fruits = ["apple", "mango", "apple", "kiwi"]
+count = {}
+for f in fruits:
+    count[f] = count.get(f, 0) + 1        # Bug 1: count[f] raises KeyError on first sight; use .get(f, 0)
 
+for fruit, n in count.items():            # Bug 2: Method is .items(), not .item()
+    print(fruit, n)
+
+unique = set(fruits)
+print(list(unique)[0])                    # Bug 3: Sets do not support indexing; convert to list first
+print(sorted(unique))                     # Bug 4: Missing closing parenthesis ')'
 
 # ------------------------------------------------------------
 # Task 4: Phone book
@@ -207,7 +272,33 @@
 #
 # Write your code below:
 
+phonebook = {}
 
+while True:
+    print("1) Add  2) Search  3) Delete  4) Show  5) Quit")
+    choice = input("Choose: ").strip()
+
+    if choice == "1":
+        name = input("Name: ")
+        number = input("Number: ")
+        phonebook[name] = number
+    elif choice == "2":
+        name = input("Name: ")
+        print(phonebook.get(name, "Not found"))
+    elif choice == "3":
+        name = input("Name: ")
+        if name in phonebook:
+            del phonebook[name]
+            print("Deleted.")
+        else:
+            print("Not found")
+    elif choice == "4":
+        for name, number in phonebook.items():
+            print(f"{name}: {number}")
+    elif choice == "5":
+        break
+    else:
+        print("Invalid choice.")
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -230,3 +321,12 @@
 #     Describe it in a comment first.
 #
 # Write your code below:
+
+dna = input("Enter DNA sequence: ").upper()
+base_counts = {"A": 0, "T": 0, "G": 0, "C": 0}
+
+for base in dna:
+    if base in base_counts:
+        base_counts[base] += 1
+
+print(base_counts)
