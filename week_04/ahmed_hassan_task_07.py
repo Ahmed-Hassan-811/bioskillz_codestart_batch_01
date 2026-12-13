@@ -3,9 +3,9 @@
 #  TASK 07: NumPy & pandas (Session 07)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            :13-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 07 examples and the Week 4 Reference Guide
@@ -51,25 +51,36 @@ import pandas as pd
 # 1)  print(np.array([1, 2, 3]) * 2)
 #     My prediction:
 #
+      # [2 4 6]
+#
 # 2)  print([1, 2, 3] * 2)
 #     My prediction:
+#
+      # [1, 2, 3, 1, 2, 3]
 #
 # 3)  a = np.array([4, 8, 6])
 #     print(a.mean())
 #     My prediction:
 #
+      # 6.0
+#
 # 4)  a = np.array([5, 12, 8])
 #     print(a[a > 6])
 #     My prediction:
+#
+      # [12 8]
 #
 # 5)  df = pd.read_csv("students.csv")
 #     print(df.shape)
 #     My prediction:
 #
+      # (6, 5)
+#
 # 6)  print(df["python"].max())
 #     My prediction:
-
-
+#
+      # 95
+#
 # ------------------------------------------------------------
 # Exercise 2: Find and fix 4 bugs
 # ------------------------------------------------------------
@@ -91,7 +102,11 @@ import pandas as pd
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
-
+df = pd.read_csv("students.csv")
+print(df.head())                                              # Bug 1: Missing parentheses () on .head() method
+print(df["python"].mean())                                    # Bug 2: Column name is lowercase "python", not "Python"
+top = df[(df["python"] >= 80) & (df["group"] == "B")]         # Bug 3: Use '&' with parentheses instead of 'and' for Series
+ranked = df.sort_values("python", ascending=False)            # Bug 4: Boolean in Python is capitalized 'False', not 'false'
 
 # ------------------------------------------------------------
 # Exercise 3: Attendance check
@@ -114,7 +129,16 @@ import pandas as pd
 #
 # Write your code below:
 
+df = pd.read_csv("students.csv")
+print(f"Average attendance: {df['attendance'].mean():.2f}")
+print(df[df["attendance"] < 80][["name", "attendance"]])
 
+df["passed"] = df["python"] >= 50
+df.to_csv("results.csv", index=False)
+print("Saved results.csv")
+
+# Bonus: average attendance of each group
+print(df.groupby("group")["attendance"].mean())
 
 # ############################################################
 #  PART B: TASKS
@@ -137,7 +161,12 @@ import pandas as pd
 #
 # Write your code below:
 
-
+marks = np.array([72, 95, 64, 88, 45, 81, 77, 90])
+mean_val = marks.mean()
+print(f"Mean: {mean_val}   Max: {marks.max()}   Min: {marks.min()}")
+print("Above mean:", marks[marks > mean_val])
+print("80 or more:", np.sum(marks >= 80))
+print("With bonus:", marks + 5)
 
 # ------------------------------------------------------------
 # Task 2: Predict the output
@@ -148,25 +177,35 @@ import pandas as pd
 # 1)  print(np.array([10, 20, 30]) + np.array([1, 2, 3]))
 #     My prediction:
 #
+      # [11 22 33]
+#
 # 2)  a = np.array([4, 7, 9, 2])
 #     print(a[a % 2 == 0])
 #     My prediction:
 #
+      # [4 2]
+#
 # 3)  print(np.arange(1, 6))
 #     My prediction:
+#
+      # [1 2 3 4 5]
 #
 # 4)  df = pd.DataFrame({"x": [1, 2, 3], "y": [4, 5, 6]})
 #     print(df.shape)
 #     My prediction:
 #
+      # (3, 2)
+#
 # 5)  print(df["y"].sum())
 #     My prediction:
 #
+      # 15
+#
 # 6)  print(len(df[df["x"] > 1]))
 #     My prediction:
-
-
-
+#
+      # 2
+#
 # ------------------------------------------------------------
 # Task 3: Find and fix the bugs
 # ------------------------------------------------------------
@@ -186,7 +225,14 @@ import pandas as pd
 # Write the fixed program below, and add a comment next to
 # each fix explaining the bug.
 
+df = pd.read_csv("students.csv")
+print(df.shape)                                               # Bug 1: .shape is an attribute, not a callable method ()
 
+avg = df["python"].mean()                                     # Bug 2: Missing parentheses () on .mean()
+print("Average:", avg)
+
+good = df[(df["attendance"] > 80) & (df["python"] > 60)]      # Bug 3: Wrap each condition in parentheses when using '&'
+good.to_csv("good.csv", index=False)
 
 # ------------------------------------------------------------
 # Task 4: Analyse students.csv
@@ -209,7 +255,44 @@ import pandas as pd
 #
 # Write your code below:
 
+df = pd.read_csv("students.csv")
 
+# 1. Rows and columns + first 3 rows
+print(df.shape)
+print(df.head(3))
+
+# 2. Topper in python
+topper_row = df.loc[df["python"].idxmax()]
+print(f"Topper: {topper_row['name']} {topper_row['python']}")
+
+# 3. Average of python and biology
+print(f"Python avg: {df['python'].mean():.2f}")
+print(f"Biology avg: {df['biology'].mean():.2f}")
+
+# 4. Missing values per column
+print(df.isnull().sum())
+
+# 5. Average python mark of each group
+print(df.groupby("group")["python"].mean().round(1))
+
+# 6. Add grade column using get_grade() from Task 06
+def get_grade(marks):
+    if marks >= 90:
+        return "A"
+    elif marks >= 80:
+        return "B"
+    elif marks >= 70:
+        return "C"
+    elif marks >= 50:
+        return "D"
+    else:
+        return "F"
+
+df["grade"] = df["python"].apply(get_grade)
+
+# 7. Sort by python highest first and save to Excel
+df_sorted = df.sort_values("python", ascending=False)
+df_sorted.to_excel("class_report.xlsx", index=False)
 
 # ------------------------------------------------------------
 # Task 5: Your field
@@ -232,3 +315,27 @@ import pandas as pd
 # Add a comment above each step saying what it shows.
 #
 # Write your code below:
+
+lab_data = pd.DataFrame({
+    "sample": ["S1", "S2", "S3", "S4", "S5", "S6"],
+    "group": ["Control", "Control", "Treated", "Treated", "Treated", "Control"],
+    "absorbance": [0.12, 0.15, 0.68, 0.74, 0.59, 0.14]
+})
+
+# 1. Show head and summary statistics
+print(lab_data.head())
+print(lab_data.describe())
+
+# 2. Filter rows with absorbance > 0.5
+high_abs = lab_data[lab_data["absorbance"] > 0.5]
+print(high_abs)
+
+# 3. Sort by absorbance descending
+sorted_lab = lab_data.sort_values("absorbance", ascending=False)
+print(sorted_lab)
+
+# 4. Group by treatment group and compute mean absorbance
+print(lab_data.groupby("group")["absorbance"].mean())
+
+# 5. Save result to CSV
+sorted_lab.to_csv("lab_results.csv", index=False)
