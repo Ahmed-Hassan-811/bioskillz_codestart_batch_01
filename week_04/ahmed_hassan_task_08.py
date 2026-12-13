@@ -3,9 +3,9 @@
 #  TASK 08: Git & GitHub (Session 08)
 # ============================================================
 #
-#  Name            :
-#  GitHub username :
-#  Date            :
+#  Name            : Ahmed Hassan
+#  GitHub username : Ahmed-Hassan-811
+#  Date            : 13-Dec-2026
 #
 #  ⚠ BEFORE YOU START
 #  Practise the Session 08 examples and the Week 4 Reference Guide
@@ -49,7 +49,7 @@
 #   C) git status
 #   D) git commit -m "Add task 08"
 
-ex1_order = ""          # e.g. "A, B, C, D"
+ex1_order = "C, B, D, A"         # e.g. "A, B, C, D"
 
 # Predict:
 # 1. What does git status say right after git init in a
@@ -57,10 +57,9 @@ ex1_order = ""          # e.g. "A, B, C, D"
 # 2. You commit but don't push. Is the change on GitHub?
 # 3. What does the dot mean in git add . ?
 
-ex1_answer_1 = ""
-ex1_answer_2 = ""
-ex1_answer_3 = ""
-
+ex1_answer_1 = "On branch main, No commits yet, and lists the 2 files under Untracked files."
+ex1_answer_2 = "No, git commit only saves the snapshot locally; you must run git push to upload it to GitHub."
+ex1_answer_3 = "The dot (.) represents the current directory, staging all new and modified files in the folder."
 
 # ------------------------------------------------------------
 # Exercise 2: What went wrong?
@@ -80,11 +79,22 @@ ex1_answer_3 = ""
 # Error 4:  $ git push
 #           ! [rejected] main -> main (fetch first)
 
-ex2_error_1 = ""
-ex2_error_2 = ""
-ex2_error_3 = ""
-ex2_error_4 = ""
+ex2_error_1 = "Git does not know your name or email yet. Fix: git config --global user.name \"Ahmed Hassan\" and git config --global user.email \"your_email@example.com\""
 
+# git config --global user.name "User Name"
+# git config --global user.email "your_email@example.com"
+
+ex2_error_2 = "No commits exist yet on the local branch (or branch is named master). Fix: git add . && git commit -m \"Initial commit\" && git branch -M main"
+
+# git add . && git commit -m "Initial commit" && git branch -M main
+
+ex2_error_3 = "Git has not been initialized in this folder yet. Fix: git init"
+
+# git init
+
+ex2_error_4 = "GitHub has commits that your local repo doesn't have (e.g. a README created online). Fix: git pull origin main --rebase"
+
+# git pull origin main --rebase
 
 # ------------------------------------------------------------
 # Exercise 3: Build your repo (done live in the session)
@@ -95,7 +105,7 @@ ex2_error_4 = ""
 #   git push -u origin main
 # Then paste your repo link here.
 
-repo_link = ""          # e.g. "https://github.com/ali-raza/bioskillz-codestart"
+repo_link = "https://github.com/Ahmed-Hassan-811/bioskillz_codestart_batch_01"          # e.g. "https://github.com/ali-raza/bioskillz-codestart"
 
 
 # ############################################################
@@ -110,7 +120,17 @@ repo_link = ""          # e.g. "https://github.com/ali-raza/bioskillz-codestart"
 # List the file names you can see on your GitHub repo page.
 
 t1_files_in_repo = [
-    # "ali_raza_task_01.py",
+"week-03/session_05/dictionaries_in_python.py"
+"week-03/session_05/sets_in_python.py"
+"week-03/session_06/practice_file.py"
+"week_04/01_NumPy.ipynb"
+"week_04/02_pandas.ipynb"
+"week_04/CodeStart_Session07_Pandas_Update.pptx"
+"week_04/CodeStart_Session08_Student.pptx"
+"week_04/CodeStart_Week_4_Reference_Guide.pdf"
+"week_04/ahmed_hassan_task_07.py"
+"week _04/students.csv"
+"week_04/task_08.py"
 ]
 
 
@@ -125,8 +145,7 @@ t1_files_in_repo = [
 # Commit and push it, then check that GitHub shows it under
 # your files. Paste the FIRST line of your README here.
 
-t2_readme_title = ""
-
+t2_readme_title = "# BioSkillz CodeStart — Python Foundations"
 
 # ------------------------------------------------------------
 # Task 3: Your history
@@ -137,7 +156,9 @@ t2_readme_title = ""
 # and paste the output between the triple quotes.
 
 t3_git_log = """
-
+2ea17c5 (HEAD -> main, origin/main, origin/HEAD) Add file via upload
+c7f156e Rename task_07.py to ahmed_hassan_task_07.py
+99dd0f9 update and rename task_06.py to ahmed_hassan_task_06.py
 """
 
 
@@ -150,7 +171,10 @@ t3_git_log = """
 # Commit and push it. Paste its contents here.
 
 t4_gitignore = """
-
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
 """
 
 
@@ -166,7 +190,12 @@ t4_gitignore = """
 # Write the exact commands you used, one per line.
 
 t5_commands = """
-
+git clone https://github.com/Ahmed-Hassan-811/bioskillz-codestart.git
+cd bioskillz-codestart
+echo "Tested clone workflow" >> README.md
+git add README.md
+git commit -m "Update README from cloned repo"
+git push
 """
 
 
@@ -181,7 +210,9 @@ answers = {
     ".gitignore": t4_gitignore.strip(),
     "Clone commands": t5_commands.strip(),
 }
+
 for label, value in answers.items():
     status = "done" if value else "MISSING"
     print(f"{label:<18} {status}")
+
 print("Task files listed:", len(t1_files_in_repo), "of 8")
